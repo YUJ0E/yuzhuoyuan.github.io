@@ -1,4 +1,11 @@
 main:
+  - title: "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement"
+    authors: <strong>Zhuoyuan Yu</strong>, Jiacheng Wang, Tianle Liu, Yihua Ren, Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen, Chuhao Zhou, Tiancai Wang, Jianfei Yang*
+    conference_short: arXiv
+    pdf: https://arxiv.org/abs/2609.35575
+    page: https://yuj0e.github.io/F4R_Website/
+    image: ./assets/img/f4r.png
+
   - title: "Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks"
     authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo*, Chee Meng Chew, Albertus H. Adiwahono, Jianle Chan, Brina W. Shong, Wei Yun Yau
     conference_short: IEEE RA-L
@@ -8,7 +15,7 @@ main:
     image: ./assets/img/pipeline1123.png
 
   - title: "GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning"
-    authors: Yufei Jia, Heng Zhang, Ziheng Zhang, Junzhe Wu, Mingrui Yu, Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao, Zhuoyuan Yu, Xun Yang, Haizhou Ge... Guyue Zhou*
+    authors: Yufei Jia, Heng Zhang, Ziheng Zhang, Junzhe Wu, Mingrui Yu, Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao, <strong>Zhuoyuan Yu</strong>, Xun Yang, Haizhou Ge... Guyue Zhou*
     conference_short: RSS 2026
     conference: "Robotics: Science and Systems"
     pdf: https://arxiv.org/pdf/2604.25459
@@ -16,11 +23,17 @@ main:
     page: https://gsplayground.github.io/
     image: ./assets/img/gsp.png
 
-  - title: "GaussFly: Contrastive Reinforcement Learning for Visuomotor Policies in 3D Gaussian Fields"
-    authors: Yuhang Zhang, Mingsheng Li, Yujing Shang, Zhuoyuan Yu, Chao Yan, Jiaping Xiao, Mir Feroskhan*
+  - title: "Δ-Flow Matching for Robot Foundation Models"
+    authors: Kuangji Zuo, Tuo An, Xinying Guo, Gen Li, Mengfei Zhao, Jiaqi Bai, Bofan Lyu, <strong>Zhuoyuan Yu</strong>, Jinghan Yang, Jiayi Li, Jindou Jia, Jianfei Yang*
     conference_short: arXiv
-    # conference: "Robotics: Science and Systems"
-    pdf: https://arxiv.org/abs/2604.05062
-    # code: https://github.com/discoverse-dev/gs_playground
-    page: https://zzzzzyh111.github.io/GaussFly_Web/
-    image: ./assets/img/gaussianfly.png
+    pdf: https://arxiv.org/abs/2610.15794
+    code: https://github.com/zuo-kuangji/delta-flow
+    page: https://zuo-kuangji.github.io/delta-flow/
+    image: ./assets/img/deltaflow.png
+
+  - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
+    authors: Yuhang Zhang, Rangya Zhang, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan*
+    conference_short: arXiv
+    pdf: https://arxiv.org/abs/2609.26007
+    page: https://eugshang.github.io/Skytopia/
+    image: ./assets/img/skytopia.png
