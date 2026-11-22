@@ -7,9 +7,11 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
 
 ## 🦾 Research Interests
 
-- Real to Sim to Real
-- Robot Learning
-- World Model & Vision Language Action Models
+<div class="interest-tags">
+  <span>Real to Sim to Real</span>
+  <span>Robot Learning</span>
+  <span>World Model &amp; Vision Language Action Models</span>
+</div>
 
 ## 📢 News
 
