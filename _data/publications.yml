@@ -5,6 +5,7 @@ main:
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/
     image: ./assets/img/f4r.png
+    image_transparent: true
 
   - title: "Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks"
     authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo*, Chee Meng Chew, Albertus H. Adiwahono, Jianle Chan, Brina W. Shong, Wei Yun Yau

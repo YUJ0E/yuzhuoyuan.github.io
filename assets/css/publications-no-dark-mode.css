@@ -97,6 +97,14 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
     background: #fff;
 }
 
+/* figures with a transparent background sit directly on the card */
+.publications ol.bibliography li .teaser.teaser-transparent {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    filter: drop-shadow(2px 2px 3px rgba(60, 80, 110, 0.35));
+}
+
 @media print, screen and (max-width: 480px) {
     .publications ol.bibliography li .pub-row {
         display: block;
