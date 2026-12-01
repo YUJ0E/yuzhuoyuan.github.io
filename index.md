@@ -15,6 +15,7 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
 
 ## 📢 News
 
+- <span style="display:inline-block;width:2.5em;">[Nov. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎉</span> Our paper <a href="https://yuj0e.github.io/F4R_Website/">F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement</a> has been accepted to AAAI 2027!
 - <span style="display:inline-block;width:2.5em;">[Sep. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🚀</span> Excited to share that I’m starting a new position as Research Assistant at MARS Lab!
 - <span style="display:inline-block;width:2.5em;">[Nov. </span>2025]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🚀</span> I've taken up a research internship at Dexmal.
 - <span style="display:inline-block;width:2.5em;">[Oct. </span>2025]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">✈️</span> I am attending IROS 2026 (Hangzhou, China). Let's have a chat!

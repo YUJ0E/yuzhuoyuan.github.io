@@ -1,7 +1,7 @@
 main:
   - title: "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement"
     authors: <strong>Zhuoyuan Yu</strong>, Jiacheng Wang, Tianle Liu, Yihua Ren, Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen, Chuhao Zhou, Tiancai Wang, Jianfei Yang*
-    conference_short: arXiv
+    conference_short: AAAI 27
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/
     image: ./assets/img/f4r.png
