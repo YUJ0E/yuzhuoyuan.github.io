@@ -34,7 +34,8 @@ main:
 
   - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
     authors: Yuhang Zhang, Rangya Zhang, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan*
-    conference_short: arXiv
+    conference_short: ICLR 2027
+    conference: International Conference on Learning Representations
     pdf: https://arxiv.org/abs/2609.26007
     page: https://eugshang.github.io/Skytopia/
     image: ./assets/img/skytopia.png
