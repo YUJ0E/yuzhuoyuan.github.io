@@ -15,6 +15,14 @@ main:
     code: https://github.com/YUJ0E/MARVEL
     image: ./assets/img/pipeline1123.png
 
+  - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
+    authors: Yuhang Zhang, Rangya Zhang, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan*
+    conference_short: ICLR 2027
+    conference: International Conference on Learning Representations
+    pdf: https://arxiv.org/abs/2609.26007
+    page: https://eugshang.github.io/Skytopia/
+    image: ./assets/img/skytopia.png
+
   - title: "GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning"
     authors: Yufei Jia, Heng Zhang, Ziheng Zhang, Junzhe Wu, Mingrui Yu, Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao, <strong>Zhuoyuan Yu</strong>, Xun Yang, Haizhou Ge... Guyue Zhou*
     conference_short: RSS 2026
@@ -24,6 +32,17 @@ main:
     page: https://gsplayground.github.io/
     image: ./assets/img/gsp.png
 
+  - title: "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?"
+    authors: >-
+      Jindou Jia<sup>*†</sup>, Tuo An<sup>*</sup>, Kuangji Zuo<sup>*</sup>, <strong>Zhuoyuan Yu</strong><sup>*</sup>,
+      Jingliang Li, Bofan Lyu, Jiaqi Bai, Jiahua Dong, Jianfei Yang<sup>†</sup>
+      <br><small><sup>*</sup> Equal contribution &ensp; <sup>†</sup> Corresponding authors</small>
+    conference_short: arXiv
+    pdf: https://www.alphaxiv.org/pdf/2612.superservo
+    code: https://github.com/JIAjindou/SuperServo
+    page: https://jiajindou.com/precise-control/
+    image: ./assets/img/superservo.jpg
+
   - title: "Δ-Flow Matching for Robot Foundation Models"
     authors: Kuangji Zuo, Tuo An, Xinying Guo, Gen Li, Mengfei Zhao, Jiaqi Bai, Bofan Lyu, <strong>Zhuoyuan Yu</strong>, Jinghan Yang, Jiayi Li, Jindou Jia, Jianfei Yang*
     conference_short: arXiv
@@ -31,11 +50,3 @@ main:
     code: https://github.com/zuo-kuangji/delta-flow
     page: https://zuo-kuangji.github.io/delta-flow/
     image: ./assets/img/deltaflow.png
-
-  - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
-    authors: Yuhang Zhang, Rangya Zhang, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan*
-    conference_short: ICLR 2027
-    conference: International Conference on Learning Representations
-    pdf: https://arxiv.org/abs/2609.26007
-    page: https://eugshang.github.io/Skytopia/
-    image: ./assets/img/skytopia.png
