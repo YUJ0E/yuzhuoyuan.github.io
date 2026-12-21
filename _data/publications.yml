@@ -41,8 +41,8 @@ main:
     pdf: https://www.alphaxiv.org/pdf/2612.superservo
     code: https://github.com/JIAjindou/SuperServo
     page: https://jiajindou.com/precise-control/
-    image: ./assets/img/superservo.webp
-    image_still: ./assets/img/superservo.jpg
+    image: ./assets/img/superservo.webp?v=2
+    image_still: ./assets/img/superservo.jpg?v=2
     image_alt: "Six SuperServo demos showing block placement, cube manipulation, the three-cup game, flower transfer, conveyor picking and tennis ball packing"
 
   - title: "Δ-Flow Matching for Robot Foundation Models"

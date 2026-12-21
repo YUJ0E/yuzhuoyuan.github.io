@@ -9,8 +9,8 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
 
 <div class="interest-tags">
   <span>Real to Sim to Real</span>
-  <span>Robot Learning</span>
-  <span>World Model &amp; Vision Language Action Models</span>
+  <span>Agentic Robotics</span>
+  <span>Recursive Self-Improvement in Robotics</span>
 </div>
 
 ## 📢 News
