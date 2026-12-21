@@ -114,7 +114,7 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
 .publications ol.bibliography li .animated-cover > a {
     position: relative;
     z-index: 2;
-    min-width: 0;
+    flex-shrink: 0;
     width: 100%;
     max-width: 320px;
     margin-left: 5px;
