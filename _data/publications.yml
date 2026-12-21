@@ -1,11 +1,13 @@
 main:
   - title: "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement"
     authors: <strong>Zhuoyuan Yu</strong>, Jiacheng Wang, Tianle Liu, Yihua Ren, Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen, Chuhao Zhou, Tiancai Wang, Jianfei Yang*
-    conference_short: AAAI 27
+    conference_short: AAAI 2027
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/
-    image: ./assets/img/f4r.png
-    image_transparent: true
+    # https://yuj0e.github.io/F4R_Website/assets/videos/task-08.mp4
+    video: ./assets/videos/f4r.mp4
+    image: ./assets/videos/f4r.jpg
+    image_alt: "A robot arm stacks blue and green bowls inside a beige bowl (sped up)"
 
   - title: "Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks"
     authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo*, Chee Meng Chew, Albertus H. Adiwahono, Jianle Chan, Brina W. Shong, Wei Yun Yau
@@ -13,7 +15,10 @@ main:
     conference: IEEE Robotics and Automation Letters
     pdf: https://ieeexplore.ieee.org/document/10948339
     code: https://github.com/YUJ0E/MARVEL
-    image: ./assets/img/pipeline1123.png
+    # https://github.com/YUJ0E/MARVEL/blob/main/MARVEL_Demo.mp4
+    video: ./assets/videos/marvel.mp4
+    image: ./assets/videos/marvel.jpg
+    image_alt: "Two robots marked with red and white balloons navigate a maze (2× speed)"
 
   - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
     authors: Yuhang Zhang, Rangya Zhang, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan*
@@ -21,7 +26,10 @@ main:
     conference: International Conference on Learning Representations
     pdf: https://arxiv.org/abs/2609.26007
     page: https://eugshang.github.io/Skytopia/
-    image: ./assets/img/skytopia.png
+    # https://eugshang.github.io/Skytopia/videos/image_goal.mp4
+    video: ./assets/videos/skytopia.mp4
+    image: ./assets/videos/skytopia.jpg
+    image_alt: "A drone flies between playground obstacles and into a courtyard"
 
   - title: "GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning"
     authors: Yufei Jia, Heng Zhang, Ziheng Zhang, Junzhe Wu, Mingrui Yu, Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao, <strong>Zhuoyuan Yu</strong>, Xun Yang, Haizhou Ge... Guyue Zhou*
@@ -30,7 +38,10 @@ main:
     pdf: https://arxiv.org/pdf/2604.25459
     code: https://github.com/discoverse-dev/gs_playground
     page: https://gsplayground.github.io/
-    image: ./assets/img/gsp.png
+    # https://gsplayground.github.io/assets/E/E3.mp4
+    video: ./assets/videos/gsp.mp4
+    image: ./assets/videos/gsp.jpg
+    image_alt: "A Unitree Go2 approaches a red cone alongside a simulated camera view"
 
   - title: "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?"
     authors: >-
@@ -51,4 +62,7 @@ main:
     pdf: https://arxiv.org/abs/2610.15794
     code: https://github.com/zuo-kuangji/delta-flow
     page: https://zuo-kuangji.github.io/delta-flow/
-    image: ./assets/img/deltaflow.png
+    # Adapted from the interactive illustration at https://zuo-kuangji.github.io/delta-flow/#tau-demo
+    video: ./assets/videos/deltaflow.mp4
+    image: ./assets/videos/deltaflow.jpg
+    image_alt: "Illustration of one-step action prediction from Gaussian noise and from noisy action history with Δ-Flow"
