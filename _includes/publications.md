@@ -9,8 +9,15 @@
 <li class="pub-card">
 {% if primary_link %}<a class="pub-card-link" href="{{ primary_link }}" target="_blank" rel="noopener" aria-label="{{ link.title }}"></a>{% endif %}
 <div class="pub-row">
-  <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    {% if link.image %} 
+  <div class="col-sm-3 abbr{% if link.image_still %} animated-cover{% endif %}" style="position: relative;padding-right: 15px;padding-left: 15px;">
+    {% if link.image_still %}
+    <a href="{{ link.image }}" target="_blank" rel="noopener" title="View full-size animation">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="{{ link.image_still }}">
+        <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" alt="{{ link.image_alt | escape }}" loading="lazy" decoding="async">
+      </picture>
+    </a>
+    {% elsif link.image %}
     <img src="{{ link.image }}" class="teaser img-fluid z-depth-1{% if link.image_transparent %} teaser-transparent{% endif %}">
     {% endif %}
     {% if link.conference_short %} 

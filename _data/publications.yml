@@ -37,11 +37,13 @@ main:
       Jindou Jia<sup>*†</sup>, Tuo An<sup>*</sup>, Kuangji Zuo<sup>*</sup>, <strong>Zhuoyuan Yu</strong><sup>*</sup>,
       Jingliang Li, Bofan Lyu, Jiaqi Bai, Jiahua Dong, Jianfei Yang<sup>†</sup>
       <br><small><sup>*</sup> Equal contribution &ensp; <sup>†</sup> Corresponding authors</small>
-    conference_short: arXiv
+    conference_short: alphaXiv
     pdf: https://www.alphaxiv.org/pdf/2612.superservo
     code: https://github.com/JIAjindou/SuperServo
     page: https://jiajindou.com/precise-control/
-    image: ./assets/img/superservo.jpg
+    image: ./assets/img/superservo.webp
+    image_still: ./assets/img/superservo.jpg
+    image_alt: "Six SuperServo demos showing block placement, cube manipulation, the three-cup game, flower transfer, conveyor picking and tennis ball packing"
 
   - title: "Δ-Flow Matching for Robot Foundation Models"
     authors: Kuangji Zuo, Tuo An, Xinying Guo, Gen Li, Mengfei Zhao, Jiaqi Bai, Bofan Lyu, <strong>Zhuoyuan Yu</strong>, Jinghan Yang, Jiayi Li, Jindou Jia, Jianfei Yang*
