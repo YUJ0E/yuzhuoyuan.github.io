@@ -20,7 +20,7 @@
   var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   var scroll = window.scrollY || 0;
   var t = 0, last = 0, raf = 0, running = false;
-  var resumeTimer = 0, frameInterval = 1000 / (coarse ? 20 : 30);
+  var resizeTimer = 0, nextDraw = 0, frameInterval = 1000 / 30;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
   function gauss() {
@@ -30,7 +30,11 @@
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
   function kind() { var r = Math.random(); return r < 0.15 ? 2 : (r < 0.55 ? 1 : 0); }
-  function splat(x, y, z, s, k, e) { return { x: x, y: y, z: z, s: s, k: k, a: rand(0, Math.PI), e: e }; }
+  function splat(x, y, z, s, k, e) {
+    // The ellipse's rotation and aspect are constant throughout the animation.
+    var angle = rand(0, Math.PI), cos = Math.cos(angle) * DPR, sin = Math.sin(angle) * DPR;
+    return { x: x, y: y, z: z, s: s, k: k, a: cos, b: sin, c: -sin * e, d: cos * e };
+  }
 
   function build() {
     var i, c, C = [];
@@ -100,7 +104,7 @@
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (reduceMQ.matches || !running) draw(0);
+    if (!document.hidden || reduceMQ.matches) draw(0);
   }
 
   function project(x, y, z, cam) {
@@ -223,7 +227,8 @@
 
   function draw(dt) {
     t += dt;
-    scroll += ((window.scrollY || 0) - scroll) * 0.12;
+    // Sample scroll once per render, even during a continuous drag.
+    scroll += ((window.scrollY || 0) - scroll) * (1 - Math.exp(-dt / 0.09));
     mouse.x += (mouse.tx - mouse.x) * 0.08;
     mouse.y += (mouse.ty - mouse.y) * 0.08;
     var yaw = t * 0.04 + mouse.x * 0.28 + scroll * 0.0003;
@@ -246,13 +251,10 @@
     for (i = 0; i < out.length; i++) {
       q = out[i]; p = q.p;
       ctx.globalAlpha = q.a;
-      ctx.save();
-      ctx.translate(q.x, q.y);
-      ctx.rotate(p.a);
-      ctx.scale(1, p.e);
+      ctx.setTransform(p.a, p.b, p.c, p.d, q.x * DPR, q.y * DPR);
       ctx.drawImage(sprites[p.k], -q.r, -q.r, q.r * 2, q.r * 2);
-      ctx.restore();
     }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
     for (j = 0; j < arms.length; j++) drawArm(arms[j], cam);
     for (j = 0; j < walkers.length; j++) drawWalker(walkers[j], cam);
@@ -283,31 +285,26 @@
 
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    if (last && now - last < frameInterval - 1) return;
+    if (now < nextDraw - 1) return;
+    // Keep a steady cadence on displays whose refresh rate isn't a multiple of 30.
+    nextDraw = (!last || now - nextDraw >= frameInterval ? now : nextDraw) + frameInterval;
     draw(last ? Math.min(0.08, (now - last) / 1000) : 0);
     last = now;
   }
   function start() {
-    if (running || resumeTimer || document.hidden || reduceMQ.matches) return;
+    if (running || document.hidden || reduceMQ.matches) return;
     running = true;
-    last = 0;
+    last = nextDraw = 0;
     raf = requestAnimationFrame(frame);
   }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
-  // Let the compositor scroll a still background. Mobile browser chrome can
-  // also trigger a burst of resizes during a swipe, so resize just once.
-  function suspend() {
-    if (running) stop();
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(function () {
-      resumeTimer = 0;
-      resize();
-      start();
-    }, 150);
-  }
-  window.addEventListener('resize', suspend, { passive: true });
-  window.addEventListener('scroll', suspend, { passive: true });
+  // A swipe can resize the mobile viewport repeatedly. Defer only the
+  // canvas allocation and keep drawing into the existing surface meanwhile.
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  }, { passive: true });
   if (!coarse) {
     window.addEventListener('pointermove', function (e) {
       mouse.tx = e.clientX / W - 0.5; mouse.ty = e.clientY / H - 0.5;
