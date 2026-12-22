@@ -9,17 +9,18 @@
   var ctx = canvas.getContext('2d');
   var reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   var coarse = window.matchMedia('(pointer: coarse)').matches;
-  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var DPR = Math.min(window.devicePixelRatio || 1, coarse ? 1 : 1.25);
 
   // light-blue palette: deep navy, cobalt, sky
   var PALETTE = ['34,56,88', '46,118,190', '110,175,225'];
   var BASE_ALPHA = 0.6;
 
   var FLOOR = -2.4;
-  var W = 0, H = 0, N = 760, pts = [], drones = [], arms = [], walkers = [], sprites = [], droneSprite = null;
+  var W = 0, H = 0, N = coarse ? 240 : 500, pts = [], drones = [], arms = [], walkers = [], sprites = [], droneSprite = null;
   var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   var scroll = window.scrollY || 0;
   var t = 0, last = 0, raf = 0, running = false;
+  var resumeTimer = 0, frameInterval = 1000 / (coarse ? 20 : 30);
 
   function rand(a, b) { return a + Math.random() * (b - a); }
   function gauss() {
@@ -95,6 +96,7 @@
   }
 
   function resize() {
+    if (W === window.innerWidth && H === window.innerHeight) return;
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -221,8 +223,9 @@
 
   function draw(dt) {
     t += dt;
-    mouse.x += (mouse.tx - mouse.x) * 0.04;
-    mouse.y += (mouse.ty - mouse.y) * 0.04;
+    scroll += ((window.scrollY || 0) - scroll) * 0.12;
+    mouse.x += (mouse.tx - mouse.x) * 0.08;
+    mouse.y += (mouse.ty - mouse.y) * 0.08;
     var yaw = t * 0.04 + mouse.x * 0.28 + scroll * 0.0003;
     var pitch = -0.14 + mouse.y * 0.14;
     var cam = { cy: Math.cos(yaw), sy: Math.sin(yaw), cp: Math.cos(pitch), sp: Math.sin(pitch),
@@ -279,16 +282,32 @@
   }
 
   function frame(now) {
-    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+    raf = requestAnimationFrame(frame);
+    if (last && now - last < frameInterval - 1) return;
+    draw(last ? Math.min(0.08, (now - last) / 1000) : 0);
     last = now;
-    draw(dt);
+  }
+  function start() {
+    if (running || resumeTimer || document.hidden || reduceMQ.matches) return;
+    running = true;
+    last = 0;
     raf = requestAnimationFrame(frame);
   }
-  function start() { if (running || reduceMQ.matches) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('scroll', function () { scroll = window.scrollY || 0; }, { passive: true });
+  // Let the compositor scroll a still background. Mobile browser chrome can
+  // also trigger a burst of resizes during a swipe, so resize just once.
+  function suspend() {
+    if (running) stop();
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function () {
+      resumeTimer = 0;
+      resize();
+      start();
+    }, 150);
+  }
+  window.addEventListener('resize', suspend, { passive: true });
+  window.addEventListener('scroll', suspend, { passive: true });
   if (!coarse) {
     window.addEventListener('pointermove', function (e) {
       mouse.tx = e.clientX / W - 0.5; mouse.ty = e.clientY / H - 0.5;

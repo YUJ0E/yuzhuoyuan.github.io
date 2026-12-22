@@ -9,17 +9,10 @@
 <li class="pub-card">
 {% if primary_link %}<a class="pub-card-link" href="{{ primary_link }}" target="_blank" rel="noopener" aria-label="{{ link.title }}"></a>{% endif %}
 <div class="pub-row">
-  <div class="col-sm-3 abbr{% if link.video or link.image_still %} animated-cover{% endif %}" style="position: relative;padding-right: 15px;padding-left: 15px;">
+  <div class="col-sm-3 abbr{% if link.video %} animated-cover{% endif %}" style="position: relative;padding-right: 15px;padding-left: 15px;">
     {% if link.video %}
     <a href="{{ link.video }}" target="_blank" rel="noopener" title="{{ link.image_alt | escape }}" aria-label="Play full-size video. {{ link.image_alt | escape }}">
       <video class="teaser img-fluid z-depth-1" width="640" height="360" muted loop playsinline preload="none" poster="{{ link.image }}" src="{{ link.video }}" aria-hidden="true"></video>
-    </a>
-    {% elsif link.image_still %}
-    <a href="{{ link.image }}" target="_blank" rel="noopener" title="View full-size animation">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="{{ link.image_still }}">
-        <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" alt="{{ link.image_alt | escape }}" loading="lazy" decoding="async">
-      </picture>
     </a>
     {% elsif link.image %}
     <img src="{{ link.image }}" class="teaser img-fluid z-depth-1{% if link.image_transparent %} teaser-transparent{% endif %}">
@@ -62,5 +55,5 @@
 </ol>
 </div>
 
-<script src="{{ '/assets/js/paper-videos.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/paper-videos.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 

@@ -31,7 +31,7 @@
     {% else %}
     <link rel="stylesheet" href="./assets/css/font.css?v={{ site.time | date: '%s' }}">
     {% endif %}
-    <link rel="preload" href="./assets/fonts/AiDianGanFengXingShu1008-2.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./assets/fonts/name-zh.woff2" as="font" type="font/woff2" crossorigin>
     {% if site.auto_dark_mode %}
     <link rel="stylesheet" href="./assets/css/style.css?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="./assets/css/publications.css?v={{ site.time | date: '%s' }}">
@@ -150,7 +150,6 @@
         
       </footer>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
     <script src="{{ "/assets/js/bg.js" | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% if site.google_analytics %}
     <script>

@@ -4,10 +4,10 @@ main:
     conference_short: AAAI 2027
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/
-    # https://yuj0e.github.io/F4R_Website/assets/videos/task-08.mp4
-    video: ./assets/videos/f4r.mp4
-    image: ./assets/videos/f4r.jpg
-    image_alt: "A robot arm stacks blue and green bowls inside a beige bowl (sped up)"
+    # F4R project page, task-02, 03, 05, 06, 07 and 08 (sped up)
+    video: ./assets/videos/f4r.mp4?v=2
+    image: ./assets/videos/f4r.jpg?v=2
+    image_alt: "A robot hangs a mug, picks fruit, stacks blocks, inserts a peg, puts a block in a drawer and stacks bowls (sped up)"
 
   - title: "Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks"
     authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo*, Chee Meng Chew, Albertus H. Adiwahono, Jianle Chan, Brina W. Shong, Wei Yun Yau
@@ -26,10 +26,10 @@ main:
     conference: International Conference on Learning Representations
     pdf: https://arxiv.org/abs/2609.26007
     page: https://eugshang.github.io/Skytopia/
-    # https://eugshang.github.io/Skytopia/videos/image_goal.mp4
-    video: ./assets/videos/skytopia.mp4
-    image: ./assets/videos/skytopia.jpg
-    image_alt: "A drone flies between playground obstacles and into a courtyard"
+    # https://yuhangzhang.com/assets/videos/skytopia.mp4 and the project's goal_free.mp4 and point_goal.mp4
+    video: ./assets/videos/skytopia.mp4?v=2
+    image: ./assets/videos/skytopia.jpg?v=2
+    image_alt: "Indoor drone flight from external and onboard cameras, followed by goal-free and point-goal navigation"
 
   - title: "GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning"
     authors: Yufei Jia, Heng Zhang, Ziheng Zhang, Junzhe Wu, Mingrui Yu, Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao, <strong>Zhuoyuan Yu</strong>, Xun Yang, Haizhou Ge... Guyue Zhou*
@@ -52,8 +52,8 @@ main:
     pdf: https://www.alphaxiv.org/pdf/2612.superservo
     code: https://github.com/JIAjindou/SuperServo
     page: https://jiajindou.com/precise-control/
-    image: ./assets/img/superservo.webp?v=2
-    image_still: ./assets/img/superservo.jpg?v=2
+    video: ./assets/videos/superservo.mp4
+    image: ./assets/videos/superservo.jpg
     image_alt: "Six SuperServo demos showing block placement, cube manipulation, the three-cup game, flower transfer, conveyor picking and tennis ball packing"
 
   - title: "Δ-Flow Matching for Robot Foundation Models"
