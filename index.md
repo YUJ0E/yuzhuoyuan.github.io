@@ -2,10 +2,11 @@
 layout: homepage
 ---
 
-## 👋 Hi there, I'm Zhuoyuan!
+<h2 id="about"><span id="-hi-there-im-zhuoyuan">👋 Hi there, I’m Zhuoyuan!</span></h2>
+
 I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at Nanyang Technological University (NTU), where I work under the guidance of Prof. [Jianfei Yang](https://marsyang.site/), with a research focus on Embodied AI. Prior to this, I earned my Master’s degree in Robotics from the National University of Singapore, where I conducted research under the supervision of Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my Bachelor of Engineering degree from Northwestern Polytechnical University.
 
-## 🦾 Research Interests
+<h2 id="interests"><span id="-research-interests">🦾 Research Interests</span></h2>
 
 <div class="interest-tags">
   <span>Real to Sim to Real</span>
@@ -13,7 +14,7 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
   <span>Recursive Self-Improvement in Robotics</span>
 </div>
 
-## 📢 News
+<h2 id="news"><span id="-news">📢 News</span></h2>
 
 - <span style="display:inline-block;width:2.5em;">[Dec. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎉</span> Our paper <a href="https://eugshang.github.io/Skytopia/">Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models</a> has been accepted to ICLR 2027!
 - <span style="display:inline-block;width:2.5em;">[Nov. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎉</span> Our paper <a href="https://yuj0e.github.io/F4R_Website/">F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement</a> has been accepted to AAAI 2027!
@@ -27,7 +28,7 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
 
 {% include_relative _includes/publications.md %}
 
-## 🎓 Education
+<h2 id="education"><span id="-education">🎓 Education</span></h2>
 
 <div class="experience-list">
   <div class="experience-item">
@@ -50,7 +51,7 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
   </div>
 </div>
 
-## 🔬 Research Experience
+<h2 id="experience"><span id="-research-experience">🔬 Research Experience</span></h2>
 
 <div class="experience-list">
   <div class="experience-item">

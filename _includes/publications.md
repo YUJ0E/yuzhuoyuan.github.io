@@ -1,12 +1,28 @@
-<h2 id="publications" style="margin: 2px 0px -15px;">📝 Selected Papers</h2>
+<h2 id="publications">📝 Selected Papers</h2>
 
 <div class="publications">
+{% if site.google_scholar %}
+<p class="scholar-note">See <a href="{{ site.google_scholar | escape }}" target="_blank" rel="noopener">Google Scholar<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 13 3M5 3h8v8"/></svg></a> for my full list of publications.</p>
+{% endif %}
+<p class="author-key"><span><b>*</b> Co-first author</span><span><b>†</b> Corresponding author</span></p>
+<div class="paper-filters" role="group" aria-label="Filter papers by topic" hidden>
+  <button type="button" data-topic="all" aria-pressed="true">All</button>
+  {% for topic in site.data.publications.topics %}
+  <button type="button" data-topic="{{ topic.id }}" aria-pressed="false">{{ topic.label }}</button>
+  {% endfor %}
+</div>
+<span class="paper-status" role="status"></span>
+{% for group in site.data.publications.groups %}
+{% assign papers = site.data.publications.main | where: "status", group.id %}
+{% if papers.size > 0 %}
+<div class="paper-group">
+<h3>{{ group.label | escape }}</h3>
 <ol class="bibliography">
 
-{% for link in site.data.publications.main %}
+{% for link in papers %}
 
 {% if link.page %}{% assign primary_link = link.page %}{% else %}{% assign primary_link = link.pdf %}{% endif %}
-<li class="pub-card">
+<li class="pub-card" data-topics="{{ link.topics | join: ' ' }}">
 {% if primary_link %}<a class="pub-card-link" href="{{ primary_link }}" target="_blank" rel="noopener" aria-label="{{ link.title }}"></a>{% endif %}
 <div class="pub-row">
   <div class="col-sm-3 abbr{% if link.video %} animated-cover{% endif %}" style="position: relative;padding-right: 15px;padding-left: 15px;">
@@ -23,7 +39,13 @@
   </div>
   <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: 20px;">
       <div class="title"><a href="{{ primary_link }}" target="_blank" rel="noopener">{{ link.title }}</a></div>
-      <div class="author">{{ link.authors }}</div>
+      {% assign authors = link.authors | split: ", " %}
+      <div class="author">
+        <span class="byline">{% for author in authors %}<span>{{ author }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+        <button type="button" class="all-authors" aria-haspopup="dialog" aria-label="View all {{ authors.size }} authors of {{ link.title | escape }}" title="View all {{ authors.size }} authors" hidden>
+          <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="6" r="3"/><path d="M1.5 16.5c0-6.5 11-6.5 11 0M13 3.5a3 3 0 0 1 0 5.8M14.5 12c2.5.5 4 2 4 4.5"/></svg>{{ authors.size }}
+        </button>
+      </div>
       <div class="periodical"><em>{{ link.conference }}</em>
       </div>
     <div class="links">
@@ -53,6 +75,17 @@
 {% endfor %}
 
 </ol>
+</div>
+{% endif %}
+{% endfor %}
+
+<dialog class="authors-dialog" aria-labelledby="authors-heading">
+  <form method="dialog"><button type="submit" aria-label="Close author list">×</button></form>
+  <h3 id="authors-heading">Authors</h3>
+  <p class="authors-title"></p>
+  <div class="authors-full"></div>
+  <p class="author-key"><span><b>*</b> Co-first author</span><span><b>†</b> Corresponding author</span></p>
+</dialog>
 </div>
 
 <script src="{{ '/assets/js/paper-videos.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

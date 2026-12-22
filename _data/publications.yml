@@ -1,7 +1,26 @@
+groups:
+  - id: reviewed
+    label: Published & Accepted
+  - id: preprint
+    label: Preprints
+
+topics:
+  - id: manipulation
+    label: Manipulation
+  - id: navigation
+    label: Navigation
+  - id: simulation
+    label: Simulation
+
 main:
   - title: "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement"
-    authors: <strong>Zhuoyuan Yu</strong>, Jiacheng Wang, Tianle Liu, Yihua Ren, Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen, Chuhao Zhou, Tiancai Wang, Jianfei Yang*
+    authors: >-
+      <strong>Zhuoyuan Yu</strong><sup>*</sup>, Jiacheng Wang<sup>*</sup>, Tianle Liu<sup>*</sup>, Yihua Ren<sup>*</sup>,
+      Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen,
+      Chuhao Zhou<sup>†</sup>, Tiancai Wang<sup>†</sup>, Jianfei Yang<sup>†</sup>
     conference_short: AAAI 2027
+    status: reviewed
+    topics: [manipulation, simulation]
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/
     # F4R project page, task-02, 03, 05, 06, 07 and 08 (sped up)
@@ -10,8 +29,10 @@ main:
     image_alt: "A robot hangs a mug, picks fruit, stacks blocks, inserts a peg, puts a block in a drawer and stacks bowls (sped up)"
 
   - title: "Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks"
-    authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo*, Chee Meng Chew, Albertus H. Adiwahono, Jianle Chan, Brina W. Shong, Wei Yun Yau
+    authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo<sup>†</sup>, Chee-Meng Chew, Albertus Hendrawan Adiwahono, Jianle Chan, Brina Wey Tynn Shong, Wei-Yun Yau
     conference_short: IEEE RA-L
+    status: reviewed
+    topics: [navigation]
     conference: IEEE Robotics and Automation Letters
     pdf: https://ieeexplore.ieee.org/document/10948339
     code: https://github.com/YUJ0E/MARVEL
@@ -21,8 +42,10 @@ main:
     image_alt: "Two robots marked with red and white balloons navigate a maze (2× speed)"
 
   - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
-    authors: Yuhang Zhang, Rangya Zhang, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan*
+    authors: Yuhang Zhang<sup>*</sup>, Rangya Zhang<sup>*</sup>, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan<sup>†</sup>
     conference_short: ICLR 2027
+    status: reviewed
+    topics: [navigation]
     conference: International Conference on Learning Representations
     pdf: https://arxiv.org/abs/2609.26007
     page: https://eugshang.github.io/Skytopia/
@@ -32,8 +55,16 @@ main:
     image_alt: "Indoor drone flight from external and onboard cameras, followed by goal-free and point-goal navigation"
 
   - title: "GS-Playground: A High-Throughput Photorealistic Simulator for Vision-Informed Robot Learning"
-    authors: Yufei Jia, Heng Zhang, Ziheng Zhang, Junzhe Wu, Mingrui Yu, Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao, <strong>Zhuoyuan Yu</strong>, Xun Yang, Haizhou Ge... Guyue Zhou*
+    authors: >-
+      Yufei Jia<sup>*†</sup>, Heng Zhang<sup>*</sup>, Ziheng Zhang<sup>*</sup>, Junzhe Wu<sup>*</sup>, Mingrui Yu<sup>*</sup>,
+      Zifan Wang, Dixuan Jiang, Zheng Li, Chenyu Cao,
+      <strong>Zhuoyuan Yu</strong>, Xun Yang, Haizhou Ge, Yuchi Zhang, Jiayuan Zhang, Zhenbiao Huang, Tianle Liu,
+      Shenyu Chen, Jiacheng Wang, Bin Xie, Xuran Yao, Xiwa Deng, Guangyu Wang, Jinzhi Zhang, Lei Hao,
+      Zhixing Chen, Yuxiang Chen, Anqi Wang, Hongyun Tian, Yiyi Yan, Zhanxiang Cao, Yizhou Jiang, Hanyang Shao,
+      Yue Li, Lu Shi, Wei Sui, Hanqing Cui, Yusen Qin, Ruqi Huang, Bokui Chen, Lei Han, Tiancai Wang, Guyue Zhou
     conference_short: RSS 2026
+    status: reviewed
+    topics: [simulation]
     conference: "Robotics: Science and Systems"
     pdf: https://arxiv.org/pdf/2604.25459
     code: https://github.com/discoverse-dev/gs_playground
@@ -47,8 +78,9 @@ main:
     authors: >-
       Jindou Jia<sup>*†</sup>, Tuo An<sup>*</sup>, Kuangji Zuo<sup>*</sup>, <strong>Zhuoyuan Yu</strong><sup>*</sup>,
       Jingliang Li, Bofan Lyu, Jiaqi Bai, Jiahua Dong, Jianfei Yang<sup>†</sup>
-      <br><small><sup>*</sup> Equal contribution &ensp; <sup>†</sup> Corresponding authors</small>
     conference_short: alphaXiv
+    status: preprint
+    topics: [manipulation]
     pdf: https://www.alphaxiv.org/pdf/2612.superservo
     code: https://github.com/JIAjindou/SuperServo
     page: https://jiajindou.com/precise-control/
@@ -57,8 +89,10 @@ main:
     image_alt: "Six SuperServo demos showing block placement, cube manipulation, the three-cup game, flower transfer, conveyor picking and tennis ball packing"
 
   - title: "Δ-Flow Matching for Robot Foundation Models"
-    authors: Kuangji Zuo, Tuo An, Xinying Guo, Gen Li, Mengfei Zhao, Jiaqi Bai, Bofan Lyu, <strong>Zhuoyuan Yu</strong>, Jinghan Yang, Jiayi Li, Jindou Jia, Jianfei Yang*
+    authors: Kuangji Zuo<sup>*</sup>, Tuo An<sup>*</sup>, Xinying Guo, Gen Li, Mengfei Zhao, Jiaqi Bai, Bofan Lyu, <strong>Zhuoyuan Yu</strong>, Jinghan Yang, Jiayi Li, Jindou Jia<sup>†</sup>, Jianfei Yang<sup>†</sup>
     conference_short: arXiv
+    status: preprint
+    topics: [manipulation]
     pdf: https://arxiv.org/abs/2610.15794
     code: https://github.com/zuo-kuangji/delta-flow
     page: https://zuo-kuangji.github.io/delta-flow/
