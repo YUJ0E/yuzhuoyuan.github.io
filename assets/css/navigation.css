@@ -1,8 +1,9 @@
+/* Shared Latin subset for the greeting and English name. */
 @font-face {
-  font-family: "Dancing Script";
-  font-weight: 600;
+  font-family: "Alex Brush";
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/dancing-script-600.woff2") format("woff2");
+  src: url("../fonts/alex-brush-400.woff2") format("woff2");
 }
 
 /* The index blends into the page. Only shade the content passing under it. */
@@ -44,15 +45,16 @@
   justify-content: space-between;
 }
 .nav-home {
-  font: 600 clamp(1.7rem, 2.45vw, 2.1rem)/1.15 "Dancing Script", "Segoe Script", cursive;
+  font: 400 clamp(2rem, 3.125vw, 2.5rem)/1.1 "Alex Brush", "Segoe Script", cursive;
   color: #174c72;
   white-space: nowrap;
-  transform: rotate(-2deg);
+  transform: translateY(.055em) rotate(-1.5deg);
 }
 .nav-links {
   position: relative;
-  gap: clamp(3px, .65vw, 12px);
-  font: 500 .91rem/1.35 var(--nav-ui);
+  margin-inline-end: clamp(0px, 12vw - 115px, 45px);
+  gap: clamp(6px, 4vw - 33px, 22px);
+  font: 500 clamp(1rem, 1.35vw, 1.125rem)/1.35 var(--nav-ui);
 }
 .nav-more { display: none; gap: 4px; border: 0; background: none; font: inherit; cursor: pointer; }
 #more-sections { display: contents; }
@@ -82,13 +84,14 @@
 }
 @media (max-width: 960px) {
   .nav-inner { width: calc(100% - 34px); }
-  .nav-links { gap: 2px; }
+  .nav-links { gap: 6px; margin-inline-end: 0; }
   .nav-links a, .nav-more { padding-inline: 9px; }
   .wrapper > header { margin-top: 22px; }
 }
 @media (max-width: 790px) {
   :root { --nav-height: 55px; }
-  .nav-links { font-size: .86rem; }
+  .nav-links { font-size: .95rem; gap: 4px; }
+  .nav-links a, .nav-more { padding-inline: 7px; }
   .site-nav.ready .nav-more { display: flex; }
   .site-nav.ready #more-sections {
     display: none;
@@ -107,16 +110,18 @@
   .site-nav:not(.ready) .nav-links { flex-wrap: wrap; }
 }
 @media (max-width: 590px) {
-  .nav-home { font-size: clamp(1.25rem, 5.9vw, 1.62rem); }
+  .nav-home { font-size: clamp(1.45rem, 7.1vw, 2rem); }
   .nav-inner { width: calc(100% - 24px); }
   .nav-links { margin-left: 4px; }
   .nav-links a, .nav-more { padding: 11px 6px; }
 }
-@media (max-width: 375px) {
-  .nav-inner { width: calc(100% - 12px); }
-  .nav-links { font-size: .78rem; margin-left: 3px; gap: 0; }
+@media (max-width: 382px) {
+  .nav-inner { width: calc(100% - 16px); }
+  .nav-links { font-size: .875rem; margin-left: 3px; gap: 2px; }
   .nav-links a, .nav-more { padding-inline: 4px; }
-  .nav-home { font-size: 1.18rem; }
+}
+@media (max-width: 340px) {
+  .nav-home { font-size: 1.32rem; }
 }
 
 /* Research interests and news */
@@ -127,6 +132,13 @@
 }
 #interests, #news { margin-bottom: 14px; }
 #about + p { margin-bottom: 10px; }
+.news-panel {
+  margin-bottom: 26px;
+  padding: 16px 20px 12px;
+  border: 1px solid rgba(60, 110, 170, .18);
+  border-radius: 14px;
+  background: rgba(246, 250, 254, .72);
+}
 .news-list {
   display: grid;
   gap: 8px;
@@ -149,7 +161,7 @@
 .news-list a, #about + p a { color: #13669e; font-weight: 600; }
 .news-list a:hover, #about + p a:hover { text-decoration: underline; }
 .news-toggle {
-  margin: 10px 0 22px;
+  margin: 8px 0 0;
   border: 0;
   padding: 4px 0;
   background: none;
@@ -170,7 +182,9 @@
 .news-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
 .news-toggle:hover { color: #063859; }
 @media (max-width: 590px) {
+  .news-panel { padding: 13px 12px 10px; }
   .news-list li:not([hidden]) { grid-template-columns: 4.25rem minmax(0, 1fr); gap: 6px; }
+  .news-list li > span { text-wrap: balance; }
   .news-list time { font-size: .75rem; }
 }
 

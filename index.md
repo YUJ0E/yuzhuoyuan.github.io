@@ -16,6 +16,7 @@ I’m a Research Assistant at [MARS Lab](https://marslab.tech/) at Nanyang Techn
 
 <h2 id="news"><span id="-news">📢 News</span></h2>
 
+<div class="news-panel">
 <ul class="news-list" id="news-list">
   <li><time datetime="2026-12">Dec 2026</time><span>🎉 <a href="https://eugshang.github.io/Skytopia/">Skytopia</a> was accepted to ICLR 2027.</span></li>
   <li><time datetime="2026-11">Nov 2026</time><span>🎉 <a href="https://yuj0e.github.io/F4R_Website/">F4R</a> was accepted to AAAI 2027.</span></li>
@@ -28,6 +29,7 @@ I’m a Research Assistant at [MARS Lab](https://marslab.tech/) at Nanyang Techn
   <li><time datetime="2023-08">Aug 2023</time><span>🚀 I started my M.Eng. at NUS.</span></li>
 </ul>
 <button type="button" class="news-toggle" aria-expanded="false" aria-controls="news-list" hidden>Show all news</button>
+</div>
 
 {% include_relative _includes/publications.md %}
 

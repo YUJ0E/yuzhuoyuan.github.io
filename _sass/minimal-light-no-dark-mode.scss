@@ -93,6 +93,13 @@ body {
   font-display: swap;
 }
 
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
 .social-icons a{
   display:inline-block;
   height:2.4rem;
@@ -314,13 +321,28 @@ h1, h2, h3 {
   line-height:1.1;
 }
 
-h1 {
-  font-size:28px;
+#name-rotator {
+  --signature-size: clamp(2.375rem, 3.55vw, 2.8125rem);
+  font-family: "Alex Brush", "Segoe Script", cursive;
+  font-weight: 400;
+  font-size: var(--signature-size);
+  line-height: calc(var(--signature-size) * 1.16);
+  margin-bottom: 12px;
+  white-space: nowrap;
 }
 
+/* Keep the profile stationary when the script changes. */
 #name-rotator.is-zh {
   font-family: "AiDianGanFengXingShu", cursive;
-  font-weight: 400;
+  font-size: calc(var(--signature-size) * .85);
+}
+
+@media (max-width: 960px) {
+  #name-rotator { --signature-size: clamp(2.375rem, 11.2vw, 2.8125rem); }
+}
+
+@media screen and (min-width: 961px) and (max-width: 1100px) {
+  .profile-card { padding: 1.15em .7em 1.05em; }
 }
 
 a {
