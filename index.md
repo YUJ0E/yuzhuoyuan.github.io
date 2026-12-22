@@ -4,7 +4,7 @@ layout: homepage
 
 <h2 id="about"><span id="-hi-there-im-zhuoyuan">👋 Hi there, I’m Zhuoyuan!</span></h2>
 
-I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at Nanyang Technological University (NTU), where I work under the guidance of Prof. [Jianfei Yang](https://marsyang.site/), with a research focus on Embodied AI. Prior to this, I earned my Master’s degree in Robotics from the National University of Singapore, where I conducted research under the supervision of Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my Bachelor of Engineering degree from Northwestern Polytechnical University.
+I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at Nanyang Technological University (NTU), where I work under the guidance of Prof. [Jianfei Yang](https://marsyang.site/), with a research focus on Embodied AI. Prior to this, I earned my Master’s degree in Mechanical Engineering from the National University of Singapore, where I conducted research in robotics under the supervision of Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my Bachelor of Engineering degree from Northwestern Polytechnical University.
 
 <h2 id="interests"><span id="-research-interests">🦾 Research Interests</span></h2>
 
