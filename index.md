@@ -2,29 +2,32 @@
 layout: homepage
 ---
 
-<h2 id="about"><span id="-hi-there-im-zhuoyuan">👋 Hi there, I’m Zhuoyuan!</span></h2>
+<h2 id="about"><span id="-hi-there-im-zhuoyuan">👋 About Me</span></h2>
 
-I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at Nanyang Technological University (NTU), where I work under the guidance of Prof. [Jianfei Yang](https://marsyang.site/), with a research focus on Embodied AI. Prior to this, I earned my Master’s degree in Robotics from the National University of Singapore, where I conducted research under the supervision of Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my Bachelor of Engineering degree from Northwestern Polytechnical University.
+I study how robots can learn from their own mistakes. In [F4R](https://yuj0e.github.io/F4R_Website/), we recreate real-world failures in simulation so robots can practice and try again in the real world.
+
+I’m a Research Assistant at [MARS Lab](https://marslab.tech/) at Nanyang Technological University, working with Prof. [Jianfei Yang](https://marsyang.site/). I earned my M.Eng. in Mechanical Engineering at the National University of Singapore, where I studied robotics under Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my B.Eng. in Aircraft Design and Engineering from Northwestern Polytechnical University.
 
 <h2 id="interests"><span id="-research-interests">🦾 Research Interests</span></h2>
 
 <div class="interest-tags">
-  <span>Real to Sim to Real</span>
-  <span>Agentic Robotics</span>
-  <span>Recursive Self-Improvement in Robotics</span>
+  {% for topic in site.data.publications.topics %}<a href="#publications" data-topic="{{ topic.id }}">{{ topic.label }}</a>{% endfor %}
 </div>
 
 <h2 id="news"><span id="-news">📢 News</span></h2>
 
-- <span style="display:inline-block;width:2.5em;">[Dec. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎉</span> Our paper <a href="https://eugshang.github.io/Skytopia/">Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models</a> has been accepted to ICLR 2027!
-- <span style="display:inline-block;width:2.5em;">[Nov. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎉</span> Our paper <a href="https://yuj0e.github.io/F4R_Website/">F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement</a> has been accepted to AAAI 2027!
-- <span style="display:inline-block;width:2.5em;">[Sep. </span>2026]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🚀</span> Excited to share that I’m starting a new position as Research Assistant at MARS Lab!
-- <span style="display:inline-block;width:2.5em;">[Nov. </span>2025]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🚀</span> I've taken up a research internship at Dexmal.
-- <span style="display:inline-block;width:2.5em;">[Oct. </span>2025]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">✈️</span> I am attending IROS 2025 (Hangzhou, China). Let's have a chat!
-- <span style="display:inline-block;width:2.5em;">[May. </span>2025]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎯</span> I've completed my Master's Degree at NUS!
-- <span style="display:inline-block;width:2.5em;">[Apr. </span>2025]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🎉</span> Our paper <a href="https://ieeexplore.ieee.org/document/10948339">Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks</a> has been accepted to IEEE RA-L!
-- <span style="display:inline-block;width:2.5em;">[May. </span>2024]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">💼</span> I have joined A*STAR as a student intern.
-- <span style="display:inline-block;width:2.5em;">[Aug. </span>2023]<span style="display:inline-block;width:1.6em;text-align:center;line-height:1;vertical-align:middle;">🚀</span> I've started my Master of Engineering at NUS!
+<ul class="news-list" id="news-list">
+  <li><time datetime="2026-12">Dec 2026</time><span>🎉 <a href="https://eugshang.github.io/Skytopia/">Skytopia</a> was accepted to ICLR 2027.</span></li>
+  <li><time datetime="2026-11">Nov 2026</time><span>🎉 <a href="https://yuj0e.github.io/F4R_Website/">F4R</a> was accepted to AAAI 2027.</span></li>
+  <li><time datetime="2026-09">Sep 2026</time><span>🚀 I joined MARS Lab at NTU as a Research Assistant.</span></li>
+  <li><time datetime="2025-11">Nov 2025</time><span>🚀 I started a research internship at Dexmal.</span></li>
+  <li><time datetime="2025-10">Oct 2025</time><span>✈️ I attended IROS 2025 in Hangzhou, China.</span></li>
+  <li><time datetime="2025-05">May 2025</time><span>🎓 I completed my M.Eng. in Mechanical Engineering at NUS.</span></li>
+  <li><time datetime="2025-04">Apr 2025</time><span>🎉 Our paper on <a href="https://ieeexplore.ieee.org/document/10948339">reliable multi-robot navigation</a> was accepted by IEEE RA-L.</span></li>
+  <li><time datetime="2024-05">May 2024</time><span>💼 I joined A*STAR as a research intern.</span></li>
+  <li><time datetime="2023-08">Aug 2023</time><span>🚀 I started my M.Eng. at NUS.</span></li>
+</ul>
+<button type="button" class="news-toggle" aria-expanded="false" aria-controls="news-list" hidden>Show all news</button>
 
 {% include_relative _includes/publications.md %}
 
@@ -36,7 +39,7 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
     <div class="experience-main">
       <div class="experience-title">National University of Singapore (NUS)</div>
       <div class="experience-subtitle">College of Design and Engineering</div>
-      <div class="experience-detail">MEng. in Mechanical Engineering</div>
+      <div class="experience-detail">M.Eng. in Mechanical Engineering (by research)</div>
     </div>
     <div class="experience-meta"><strong>Aug. 2023 - May 2025</strong><span>Singapore</span></div>
   </div>
@@ -45,7 +48,7 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
     <div class="experience-main">
       <div class="experience-title">Northwestern Polytechnical University (NWPU)</div>
       <div class="experience-subtitle">School of Aeronautics</div>
-      <div class="experience-detail">BEng. in Aircraft Design and Engineering</div>
+      <div class="experience-detail">B.Eng. in Aircraft Design and Engineering</div>
     </div>
     <div class="experience-meta"><strong>Sep. 2019 - Jul. 2023</strong><span>Xi'an, China</span></div>
   </div>
@@ -66,12 +69,12 @@ I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at 
     <div class="experience-logo"><img src="./assets/img/dexmal_logo.png" alt="Dexmal logo"></div>
     <div class="experience-main">
       <div class="experience-title">Dexmal</div>
-      <div class="experience-subtitle">Research Intern - Real to Sim to Real, Reinfocement Learning</div>
+      <div class="experience-subtitle">Research Intern - Real to Sim to Real, Reinforcement Learning</div>
     </div>
     <div class="experience-meta"><strong>Nov. 2025 - Aug. 2026</strong><span>Beijing, China</span></div>
   </div>
   <div class="experience-item">
-    <div class="experience-logo"><img src="./assets/img/uoa.png" alt="UoAlogo"></div>
+    <div class="experience-logo"><img src="./assets/img/uoa.png" alt="University of Auckland logo"></div>
     <div class="experience-main">
       <div class="experience-title">University of Auckland</div>
       <div class="experience-subtitle">Research Student - Hierarchical Robot Learning</div>

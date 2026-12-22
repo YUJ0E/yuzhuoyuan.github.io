@@ -6,7 +6,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
+    <meta name="description" content="{{ site.description | escape }}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{ site.title | escape }} | {{ site.affiliation | escape }}">
+    <meta property="og:description" content="{{ site.description | escape }}">
+    <meta property="og:url" content="{{ site.canonical }}">
+    <meta property="og:image" content="{{ site.canonical }}assets/img/avatar.jpg">
+    <meta property="og:image:alt" content="Portrait of {{ site.title | escape }}">
     {% if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
     {% endif %}
@@ -32,6 +38,7 @@
     <link rel="stylesheet" href="./assets/css/font.css?v={{ site.time | date: '%s' }}">
     {% endif %}
     <link rel="preload" href="./assets/fonts/name-zh.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/dancing-script-600.woff2" as="font" type="font/woff2" crossorigin>
     {% if site.auto_dark_mode %}
     <link rel="stylesheet" href="./assets/css/style.css?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="./assets/css/publications.css?v={{ site.time | date: '%s' }}">
@@ -46,15 +53,7 @@
     <div class="bg" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden"><canvas id="bgCanvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
     <nav class="site-nav" aria-label="Page sections">
       <div class="nav-inner">
-        <a class="nav-home" href="#top" aria-label="{{ site.title | escape }}, back to top">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 28h17M7 28v-4h9v4M11.5 24v-3M9 15l5-7M14 17l4-7M20 6l7 5"/>
-            <circle cx="11.5" cy="18" r="3.3"/>
-            <circle cx="17" cy="6.5" r="3.2"/>
-            <path stroke="#147f99" d="M27 11l-3 4m-3 3v-4l3 1 2 2-3 3"/>
-          </svg>
-          <span>{{ site.title }}</span>
-        </a>
+        <a class="nav-home" href="#top" aria-label="Nice to meet you, back to top">Nice to meet you</a>
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#interests">Interests</a>
@@ -69,7 +68,6 @@
           </div>
         </div>
       </div>
-      <div class="reading-progress" aria-hidden="true"></div>
     </nav>
     <div class="wrapper">
       <header>

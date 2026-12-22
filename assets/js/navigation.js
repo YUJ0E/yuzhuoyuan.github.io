@@ -2,10 +2,21 @@
   const nav = document.querySelector('.site-nav');
   const more = nav.querySelector('.nav-more');
   const extra = nav.querySelector('#more-sections');
-  const progress = nav.querySelector('.reading-progress');
   const sections = [...nav.querySelectorAll('.nav-links a')].map(link => ({
     link, heading: document.querySelector(link.hash)
   })).filter(item => item.heading);
+  const compact = window.matchMedia('(max-width: 590px)');
+  const interests = nav.querySelector('[href="#interests"]');
+  const news = nav.querySelector('[href="#news"]');
+  const papers = nav.querySelector('[href="#publications"]');
+  function arrangeLinks() {
+    if (compact.matches) extra.prepend(interests, news);
+    else papers.before(interests, news);
+    closeMenu();
+    if (active) active.link.removeAttribute('aria-current');
+    active = null;
+    measure();
+  }
   nav.classList.add('ready');
 
   function closeMenu() {
@@ -27,13 +38,12 @@
     }
   });
 
-  // Cache positions on layout changes. Scrolling only updates the line and active link.
+  // Recompute heading offsets only when the layout changes.
   let extent, active, frame;
   function track() {
     frame = 0;
     const y = Math.max(0, window.scrollY);
-    const ratio = extent > 0 ? Math.min(1, y / extent) : 0;
-    progress.style.transform = 'scaleX(' + ratio + ')';
+    nav.classList.toggle('scrolled', y > 12);
     let current = sections[0];
     for (const section of sections) {
       if (section.start <= y + Math.min(90, window.innerHeight * .1)) current = section;
@@ -68,32 +78,48 @@
     observer.observe(document.querySelector('.wrapper > section'));
     observer.observe(document.querySelector('.wrapper > header'));
   }
-  measure();
+  compact.addEventListener('change', arrangeLinks);
+  arrangeLinks();
 
-  const filters = document.querySelector('.paper-filters');
-  if (!filters) return;
-  const buttons = [...filters.querySelectorAll('button')];
-  const cards = [...document.querySelectorAll('.pub-card')];
-  const groups = document.querySelectorAll('.paper-group');
-  const status = document.querySelector('.paper-status');
-  const matches = (card, topic) => topic === 'all' || card.dataset.topics.split(' ').includes(topic);
-
-  for (const button of buttons) {
-    const topic = button.dataset.topic;
-    const label = button.textContent;
-    const count = cards.filter(card => matches(card, topic)).length;
-    const badge = document.createElement('span');
-    badge.textContent = count;
-    button.append(badge);
-    button.addEventListener('click', () => {
-      for (const choice of buttons) choice.setAttribute('aria-pressed', choice === button);
-      for (const card of cards) card.hidden = !matches(card, topic);
-      for (const group of groups) group.hidden = !group.querySelector('.pub-card:not([hidden])');
-      status.textContent = label + ' · ' + count + (count === 1 ? ' paper' : ' papers');
+  const toggle = document.querySelector('.news-toggle');
+  const older = [...document.querySelectorAll('#news-list li')].slice(5);
+  if (toggle && older.length) {
+    function showArchive(open) {
+      for (const item of older) item.hidden = !open;
+      toggle.setAttribute('aria-expanded', open);
+      toggle.textContent = open ? 'Show less' : 'Show all news';
       measure();
-    });
+    }
+    toggle.hidden = false;
+    showArchive(false);
+    toggle.addEventListener('click', () => showArchive(toggle.getAttribute('aria-expanded') !== 'true'));
+  }
+
+  const filters = document.querySelector('.paper-filter');
+  if (!filters) return;
+  const cards = [...document.querySelectorAll('.pub-card')];
+  const status = document.querySelector('.paper-status');
+  const tags = [...document.querySelectorAll('.interest-tags a')];
+  function filterPapers(topic) {
+    filters.value = topic;
+    for (const card of cards) {
+      card.hidden = topic !== 'all' && !card.dataset.topics.split(' ').includes(topic);
+    }
+    for (const tag of tags) tag.classList.toggle('selected', tag.dataset.topic === topic);
+    const count = cards.filter(card => !card.hidden).length;
+    status.textContent = count + (count === 1 ? ' paper' : ' papers');
+    measure();
   }
   filters.hidden = false;
+  filters.addEventListener('change', () => filterPapers(filters.value));
+  for (const tag of tags) {
+    tag.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        filterPapers(tag.dataset.topic);
+      }
+    });
+  }
+  papers.addEventListener('click', () => filterPapers('all'));
 
   // Keep the original author order in the dialog. On cards, retain the first
   // author, the profile owner and, where space permits, the last author.
@@ -105,9 +131,8 @@
     const original = line.cloneNode(true);
     const names = [...original.children];
     const owner = names.findIndex(name => name.querySelector('strong'));
-    const button = card.querySelector('.all-authors');
+    const button = card.querySelector('.author');
     line.classList.add('fitted');
-    button.hidden = false;
     button.addEventListener('click', () => {
       dialog.querySelector('.authors-title').textContent = card.querySelector('.title').textContent;
       dialog.querySelector('.authors-full').replaceChildren(...original.cloneNode(true).childNodes);
@@ -156,7 +181,8 @@
     fitters.forEach((fit, line) => observer.observe(line));
   } else {
     window.addEventListener('resize', fitAll);
-    filters.addEventListener('click', fitAll);
+    filters.addEventListener('change', fitAll);
+    tags.forEach(tag => tag.addEventListener('click', fitAll));
   }
   if (document.fonts) document.fonts.ready.then(fitAll);
   measure();

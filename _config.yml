@@ -7,9 +7,9 @@ email: <a href="mailto:zhuoyuan.yu@ntu.edu.sg">zhuoyuan.yu@ntu.edu.sg</a>
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: Yu Zhuoyuan, Vision  Language Action, Reinforcement Learning, Mobile Manipulation
-description: This is a simple and elegant jekyll theme for JoeyYu's academic personal homepage.
-canonical: https://yuzhuoyuan.me/
+keywords: Zhuoyuan Yu, Yu Zhuoyuan, 余卓远, NTU, MARS Lab, self-evolving systems, agentic robotics, efficient policy, real-to-sim-to-real, autonomous navigation
+description: Zhuoyuan Yu is a research assistant at NTU’s MARS Lab studying how robots can learn from real-world failures through simulation.
+canonical: https://zhuoyuanyu.com/
 
 # Links 
 # If you don't need one of them, you may delete the corresponding line.

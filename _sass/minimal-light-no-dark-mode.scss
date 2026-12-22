@@ -360,11 +360,12 @@ a:hover small {
 .interest-tags {
   display: flex;
   flex-wrap: wrap;
+  max-width: 35rem;
   gap: 10px;
-  margin: 18px 0 26px;
+  margin: 0 0 26px;
 }
 
-.interest-tags span {
+.interest-tags a {
   padding: 7px 18px;
   background: rgba(246, 250, 254, 0.9);
   border: 1px solid rgba(60, 110, 170, 0.16);
@@ -377,7 +378,7 @@ a:hover small {
 
 @media screen and (max-width: 480px) {
   .interest-tags { gap: 8px; }
-  .interest-tags span { padding: 6px 14px; font-size: 0.9rem; }
+  .interest-tags a { padding: 6px 14px; font-size: 0.9rem; }
 }
 
 .experience-list {

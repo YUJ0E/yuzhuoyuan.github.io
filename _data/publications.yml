@@ -1,16 +1,14 @@
-groups:
-  - id: reviewed
-    label: Published & Accepted
-  - id: preprint
-    label: Preprints
-
 topics:
-  - id: manipulation
-    label: Manipulation
+  - id: self-evolution
+    label: Self-Evolving Systems
+  - id: agentic
+    label: Agentic Robotics
+  - id: efficient-policy
+    label: Efficient Policy
+  - id: real-sim-real
+    label: Real to Sim to Real
   - id: navigation
-    label: Navigation
-  - id: simulation
-    label: Simulation
+    label: Autonomous Navigation
 
 main:
   - title: "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement"
@@ -19,8 +17,7 @@ main:
       Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen,
       Chuhao Zhou<sup>†</sup>, Tiancai Wang<sup>†</sup>, Jianfei Yang<sup>†</sup>
     conference_short: AAAI 2027
-    status: reviewed
-    topics: [manipulation, simulation]
+    topics: [self-evolution, agentic, real-sim-real]
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/
     # F4R project page, task-02, 03, 05, 06, 07 and 08 (sped up)
@@ -31,7 +28,6 @@ main:
   - title: "Multi-Robot Reliable Navigation in Uncertain Topological Environments With Graph Attention Networks"
     authors: <strong>Zhuoyuan Yu</strong>, Hongliang Guo<sup>†</sup>, Chee-Meng Chew, Albertus Hendrawan Adiwahono, Jianle Chan, Brina Wey Tynn Shong, Wei-Yun Yau
     conference_short: IEEE RA-L
-    status: reviewed
     topics: [navigation]
     conference: IEEE Robotics and Automation Letters
     pdf: https://ieeexplore.ieee.org/document/10948339
@@ -44,7 +40,6 @@ main:
   - title: "Skytopia: Monocular Drone Navigation with Action-Conditioned Latent World Models"
     authors: Yuhang Zhang<sup>*</sup>, Rangya Zhang<sup>*</sup>, Yujing Shang, <strong>Zhuoyuan Yu</strong>, Weiying Wang, Steven Yang, Qingsong Yan, Chao Yan, Mir Feroskhan<sup>†</sup>
     conference_short: ICLR 2027
-    status: reviewed
     topics: [navigation]
     conference: International Conference on Learning Representations
     pdf: https://arxiv.org/abs/2609.26007
@@ -63,8 +58,7 @@ main:
       Zhixing Chen, Yuxiang Chen, Anqi Wang, Hongyun Tian, Yiyi Yan, Zhanxiang Cao, Yizhou Jiang, Hanyang Shao,
       Yue Li, Lu Shi, Wei Sui, Hanqing Cui, Yusen Qin, Ruqi Huang, Bokui Chen, Lei Han, Tiancai Wang, Guyue Zhou
     conference_short: RSS 2026
-    status: reviewed
-    topics: [simulation]
+    topics: [real-sim-real]
     conference: "Robotics: Science and Systems"
     pdf: https://arxiv.org/pdf/2604.25459
     code: https://github.com/discoverse-dev/gs_playground
@@ -79,8 +73,7 @@ main:
       Jindou Jia<sup>*†</sup>, Tuo An<sup>*</sup>, Kuangji Zuo<sup>*</sup>, <strong>Zhuoyuan Yu</strong><sup>*</sup>,
       Jingliang Li, Bofan Lyu, Jiaqi Bai, Jiahua Dong, Jianfei Yang<sup>†</sup>
     conference_short: alphaXiv
-    status: preprint
-    topics: [manipulation]
+    topics: [agentic]
     pdf: https://www.alphaxiv.org/pdf/2612.superservo
     code: https://github.com/JIAjindou/SuperServo
     page: https://jiajindou.com/precise-control/
@@ -91,8 +84,7 @@ main:
   - title: "Δ-Flow Matching for Robot Foundation Models"
     authors: Kuangji Zuo<sup>*</sup>, Tuo An<sup>*</sup>, Xinying Guo, Gen Li, Mengfei Zhao, Jiaqi Bai, Bofan Lyu, <strong>Zhuoyuan Yu</strong>, Jinghan Yang, Jiayi Li, Jindou Jia<sup>†</sup>, Jianfei Yang<sup>†</sup>
     conference_short: arXiv
-    status: preprint
-    topics: [manipulation]
+    topics: [efficient-policy]
     pdf: https://arxiv.org/abs/2610.15794
     code: https://github.com/zuo-kuangji/delta-flow
     page: https://zuo-kuangji.github.io/delta-flow/
