@@ -5,12 +5,16 @@
 {% if site.google_scholar %}
 <p class="scholar-note">Full publication list on <a href="{{ site.google_scholar | escape }}" target="_blank" rel="noopener">Google Scholar<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12 13 3M5 3h8v8"/></svg></a></p>
 {% endif %}
-<select class="paper-filter" aria-label="Filter papers by research interest" aria-controls="paper-list" hidden>
-  <option value="all">All topics</option>
+<div class="paper-filters" role="group" aria-label="Filter papers by topic" hidden>
+  <button type="button" data-topic="all" aria-controls="paper-list" aria-pressed="true">All <span>{{ site.data.publications.main | size }}</span></button>
   {% for topic in site.data.publications.topics %}
-  <option value="{{ topic.id }}">{{ topic.label }}</option>
+  {% assign count = 0 %}
+  {% for paper in site.data.publications.main %}
+    {% if paper.topics contains topic.id %}{% assign count = count | plus: 1 %}{% endif %}
   {% endfor %}
-</select>
+  <button type="button" data-topic="{{ topic.id }}" title="{{ topic.label }}" aria-label="{{ topic.label }}, {{ count }}" aria-controls="paper-list" aria-pressed="false">{{ topic.short | default: topic.label }} <span>{{ count }}</span></button>
+  {% endfor %}
+</div>
 </div>
 <span class="paper-status" role="status"></span>
 <ol class="bibliography" id="paper-list">

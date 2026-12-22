@@ -1,14 +1,21 @@
 topics:
   - id: self-evolution
     label: Self-Evolving Systems
+    short: Self-evolution
+    current: true
   - id: agentic
     label: Agentic Robotics
-  - id: efficient-policy
-    label: Efficient Policy
+    short: Agentic
+    current: true
   - id: real-sim-real
     label: Real to Sim to Real
+    short: Real2Sim2Real
+    current: true
+  - id: efficient-policy
+    label: Efficient Policy
   - id: navigation
     label: Autonomous Navigation
+    short: Navigation
 
 main:
   - title: "F4R: Failure-Driven Recognition, Reconstruction, Refinement, and Redeployment for Continual Robot Self-Improvement"
@@ -17,6 +24,7 @@ main:
       Peng Yu, Chen Bai, Ziheng Zhang, Yufei Jia, Jindou Jia, Yuhang Zhang, Xinrui Zhang, Yujing Shang, Yuxiang Chen,
       Chuhao Zhou<sup>†</sup>, Tiancai Wang<sup>†</sup>, Jianfei Yang<sup>†</sup>
     conference_short: AAAI 2027
+    conference: AAAI Conference on Artificial Intelligence (AAAI 2027)
     topics: [self-evolution, agentic, real-sim-real]
     pdf: https://arxiv.org/abs/2609.35575
     page: https://yuj0e.github.io/F4R_Website/

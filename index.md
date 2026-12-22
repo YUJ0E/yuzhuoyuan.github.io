@@ -2,16 +2,14 @@
 layout: homepage
 ---
 
-<h2 id="about"><span id="-hi-there-im-zhuoyuan">👋 About Me</span></h2>
+<h2 id="about"><span id="-hi-there-im-zhuoyuan">👋 Hi there, I’m Zhuoyuan!</span></h2>
 
-I study how robots can learn from their own mistakes. In [F4R](https://yuj0e.github.io/F4R_Website/), we recreate real-world failures in simulation so robots can practice and try again in the real world.
-
-I’m a Research Assistant at [MARS Lab](https://marslab.tech/) at Nanyang Technological University, working with Prof. [Jianfei Yang](https://marsyang.site/). I earned my M.Eng. in Mechanical Engineering at the National University of Singapore, where I studied robotics under Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my B.Eng. in Aircraft Design and Engineering from Northwestern Polytechnical University.
+I am currently a Research Assistant at the [MARS Lab](https://marslab.tech/) at Nanyang Technological University (NTU), where I work under the guidance of Prof. [Jianfei Yang](https://marsyang.site/), with a research focus on Embodied AI. Prior to this, I earned my Master’s degree in Robotics from the National University of Singapore, where I conducted research under the supervision of Prof. [Chee Meng Chew](https://sites.google.com/site/cmchewhome/home) and Prof. [Hongliang Guo](https://scholar.google.com.sg/citations?user=vR9kUw8AAAAJ&hl=en). I received my Bachelor of Engineering degree from Northwestern Polytechnical University.
 
 <h2 id="interests"><span id="-research-interests">🦾 Research Interests</span></h2>
 
 <div class="interest-tags">
-  {% for topic in site.data.publications.topics %}<a href="#publications" data-topic="{{ topic.id }}">{{ topic.label }}</a>{% endfor %}
+  {% for topic in site.data.publications.topics %}{% if topic.current %}<a href="#publications" data-topic="{{ topic.id }}">{{ topic.label }}</a>{% endif %}{% endfor %}
 </div>
 
 <h2 id="news"><span id="-news">📢 News</span></h2>

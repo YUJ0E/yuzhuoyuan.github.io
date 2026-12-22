@@ -95,37 +95,61 @@
     toggle.addEventListener('click', () => showArchive(toggle.getAttribute('aria-expanded') !== 'true'));
   }
 
-  const filters = document.querySelector('.paper-filter');
+  const filters = document.querySelector('.paper-filters');
   if (!filters) return;
+  const buttons = [...filters.querySelectorAll('button[data-topic]')];
   const cards = [...document.querySelectorAll('.pub-card')];
   const status = document.querySelector('.paper-status');
   const tags = [...document.querySelectorAll('.interest-tags a')];
+  const heading = document.querySelector(papers.hash);
+  const topicHash = topic => topic === 'all' ? papers.hash : papers.hash + '/' + topic;
+  const fitters = new Map();
   function filterPapers(topic) {
-    filters.value = topic;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', button.dataset.topic === topic);
+    }
     for (const card of cards) {
       card.hidden = topic !== 'all' && !card.dataset.topics.split(' ').includes(topic);
     }
     for (const tag of tags) tag.classList.toggle('selected', tag.dataset.topic === topic);
     const count = cards.filter(card => !card.hidden).length;
     status.textContent = count + (count === 1 ? ' paper' : ' papers');
+    if (!('ResizeObserver' in window)) fitAll();
     measure();
   }
   filters.hidden = false;
-  filters.addEventListener('change', () => filterPapers(filters.value));
-  for (const tag of tags) {
-    tag.addEventListener('click', event => {
-      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-        filterPapers(tag.dataset.topic);
-      }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const topic = button.dataset.topic;
+      filterPapers(topic);
+      history.replaceState(history.state, '', topicHash(topic));
+      if (heading.getBoundingClientRect().top > window.innerHeight / 3) heading.scrollIntoView();
     });
   }
-  papers.addEventListener('click', () => filterPapers('all'));
+  // Topic links can be bookmarked. Without JS the links still reach all papers.
+  for (const tag of tags) {
+    tag.hash = topicHash(tag.dataset.topic);
+    tag.addEventListener('click', e => {
+      if (location.hash === tag.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) heading.scrollIntoView();
+    });
+  }
+  function followTopic() {
+    const match = buttons.find(button => topicHash(button.dataset.topic) === location.hash);
+    if (!match) return;
+    filterPapers(match.dataset.topic);
+    if (location.hash !== papers.hash) heading.scrollIntoView();
+  }
+  window.addEventListener('hashchange', followTopic);
+  followTopic();
+  // On narrow screens the portrait above the list can change the anchor offset.
+  if (location.hash.startsWith(papers.hash + '/')) {
+    window.addEventListener('load', followTopic, { once: true });
+  }
 
   // Keep the original author order in the dialog. On cards, retain the first
   // author, the profile owner and, where space permits, the last author.
   const dialog = document.querySelector('.authors-dialog');
   if (!dialog || !dialog.showModal) return;
-  const fitters = new Map();
   for (const card of cards) {
     const line = card.querySelector('.byline');
     const original = line.cloneNode(true);
@@ -181,8 +205,6 @@
     fitters.forEach((fit, line) => observer.observe(line));
   } else {
     window.addEventListener('resize', fitAll);
-    filters.addEventListener('change', fitAll);
-    tags.forEach(tag => tag.addEventListener('click', fitAll));
   }
   if (document.fonts) document.fonts.ready.then(fitAll);
   measure();
